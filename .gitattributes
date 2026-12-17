@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.bin binary
+# Preserve the exact bytes used in the distributed package and dictionary data.
+Rime/** -text
+Notices/** -text
+docs/** -text
+THIRD_PARTY_NOTICES.md -text
+src/DictSource/** -text
+src/Daily.txt -text
+src/Preferences.xaml -text

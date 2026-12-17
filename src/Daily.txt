@@ -1,0 +1,186 @@
+ni hao|你好|안녕하세요|안녕!|안녕하십니까.|こんにちは|やっほー！|こんにちは。|Hello!|Hey!|Hello.
+ni men hao|你们好|여러분, 안녕하세요.|다들 안녕!|여러분, 안녕하십니까.|皆さん、こんにちは。|みんな、こんにちは！|皆様、こんにちは。|Hello, everyone!|Hey, guys!|Hello, everyone.
+da jia hao|大家好|여러분, 안녕하세요!|다들 안녕!|여러분, 안녕하십니까.|皆さん、こんにちは。|みんな、こんにちは！|皆様、こんにちは。|Hello, everyone!|Hey, everyone!|Hello, everyone.
+zao|早|좋은 아침이에요!|좋은 아침!|좋은 아침입니다.|おはようございます。|おはよう！|おはようございます。|Good morning!|Morning!|Good morning.
+zao an|早安|좋은 아침이에요!|좋은 아침!|좋은 아침입니다.|おはようございます。|おはよう！|おはようございます。|Good morning!|Morning!|Good morning.
+zao shang hao|早上好|좋은 아침이에요!|좋은 아침!|좋은 아침입니다.|おはようございます。|おはよう！|おはようございます。|Good morning!|Morning!|Good morning.
+zhong wu hao|中午好|안녕하세요.|안녕!|안녕하십니까.|こんにちは。|こんにちは！|こんにちは。|Good afternoon!|Hey there!|Good afternoon.
+wan shang hao|晚上好|좋은 저녁이에요.|좋은 저녁이야!|안녕하십니까.|こんばんは。|こんばんは！|こんばんは。|Good evening!|Evening!|Good evening.
+wan an|晚安|잘 자요.|잘 자!|안녕히 주무세요.|おやすみなさい。|おやすみ！|おやすみなさいませ。|Good night!|Night!|Have a good night.
+ming tian jian|明天见|내일 봐요.|내일 봐!|내일 뵙겠습니다.|また明日。|また明日ね！|では、また明日お会いしましょう。|See you tomorrow!|See you tomorrow!|I look forward to seeing you tomorrow.
+zai jian|再见|또 봐요.|잘 가!|다음에 또 뵙겠습니다.|それでは、また。|じゃあね！|それでは、失礼いたします。|Goodbye!|See you!|Goodbye.
+bai bai|拜拜|또 봐요.|잘 가!|다음에 또 뵙겠습니다.|では、また。|バイバイ！|それでは、失礼いたします。|Bye!|Bye for now!|Goodbye.
+hui tou jian|回头见|이따 봐요.|이따 봐!|이따 뵙겠습니다.|では、また後で。|また後でね。|では、後ほどお会いしましょう。|See you later!|Catch you later!|See you later.
+yi hui er jian|一会儿见|이따 봐요.|이따 봐!|이따 뵙겠습니다.|また後で。|また後でね！|では、また後ほど。|See you soon!|See you in a bit!|I'll see you shortly.
+hao jiu bu jian|好久不见|오랜만이에요.|오랜만이야!|오랜만입니다.|お久しぶりです。|久しぶり！|ご無沙汰しております。|It's been a long time!|Long time no see!|It's been quite some time since we last met.
+chu ci jian mian|初次见面|처음 뵙겠어요.|반가워!|처음 뵙겠습니다.|はじめまして。|はじめまして！|初めまして。|Nice to meet you.|Great to meet you!|It's a pleasure to meet you.
+qing duo guan zhao|请多关照|잘 부탁해요.|잘 부탁해!|잘 부탁드립니다.|よろしくお願いします。|よろしくね！|どうぞよろしくお願いいたします。|I look forward to working with you.|Looking forward to working with you!|I look forward to working with you.
+qing duo duo guan zhao|请多多关照|잘 부탁해요.|잘 부탁해!|잘 부탁드립니다.|どうぞよろしくお願いします。|これからよろしくね！|何卒よろしくお願いいたします。|I look forward to working with you.|Looking forward to working together!|I very much look forward to working with you.
+hen gao xing ren shi ni|很高兴认识你|만나서 반가워요.|만나서 반가워!|만나 뵙게 되어 반갑습니다.|お会いできてうれしいです。|知り合えてうれしいよ。|お目にかかれて光栄です。|Nice to meet you!|Great to meet you!|It's a pleasure to meet you.
+ni hao ma|你好吗|잘 지내요?|잘 지내?|잘 지내십니까?|お元気ですか？|元気？|お元気でいらっしゃいますか？|How are you?|How's it going?|How are you doing?
+zui jin zen me yang|最近怎么样|요즘 어떻게 지내요?|요즘 어때?|요즘 어떻게 지내십니까?|最近どうですか？|最近どう？|最近はいかがお過ごしですか？|How have you been?|How's it going lately?|How have you been lately?
+wo hen hao|我很好|잘 지내요.|잘 지내!|잘 지내고 있습니다.|元気です。|元気だよ。|元気にしております。|I'm doing well.|I'm great!|I'm very well.
+ni ne|你呢|그쪽은요?|너는?|어떠십니까?|そちらはどうですか？|そっちは？|そちらはいかがですか？|How about you?|What about you?|And how are you?
+xie xie|谢谢|감사합니다|고마워!|감사합니다.|ありがとうございます|ありがとう|誠にありがとうございます。|Thank you.|Thanks!|Thank you very much.
+xie xie ni|谢谢你|감사합니다|고마워!|감사합니다.|ありがとうございます。|ありがとうね！|どうもありがとうございます。|Thank you!|Thanks!|Thank you very much.
+fei chang gan xie|非常感谢|정말 감사해요!|진짜 고마워!|진심으로 감사드립니다.|本当にありがとうございます。|本当にありがとう！|心より感謝申し上げます。|Thank you very much.|Thanks so much!|Thank you very much.
+tai gan xie le|太感谢了|정말 감사해요!|진짜 고마워!|진심으로 감사드립니다.|本当に助かりました。|本当にありがとう！|誠にありがとうございます。|Thank you so much!|Thanks a ton!|I really appreciate it.
+bu ke qi|不客气|아니에요.|뭘 그런 걸.|별말씀을요.|どういたしまして。|いいよ、いいよ。|とんでもございません。|You're welcome.|No worries!|You're very welcome.
+bu yong xie|不用谢|아니에요.|뭘 그런 걸.|별말씀을요.|どういたしまして。|気にしないで。|どういたしまして。|You're welcome.|No problem!|My pleasure.
+dui bu qi|对不起|미안해요.|미안해.|죄송합니다.|すみません。|ごめんね。|申し訳ございません。|I'm sorry.|Sorry!|I apologize.
+bu hao yi si|不好意思|죄송해요.|미안해.|실례합니다.|すみません。|ごめんね。|恐れ入ります。|Excuse me.|Sorry about that.|My apologies.
+bao qian|抱歉|미안해요.|미안해.|죄송합니다.|すみません。|ごめん。|申し訳ございません。|I'm sorry.|Sorry.|I apologize.
+mei guan xi|没关系|괜찮아요.|괜찮아.|괜찮습니다.|大丈夫です。|大丈夫だよ。|どうぞお気になさらないでください。|That's okay.|No worries!|That's quite all right.
+mei shi|没事|괜찮아요.|괜찮아.|괜찮습니다.|大丈夫です。|大丈夫だよ。|問題ございません。|It's okay.|It's all good.|Everything is fine.
+mei wen ti|没问题|문제없어요.|문제없어!|문제없습니다.|問題ありません。|大丈夫だよ！|問題ございません。|No problem.|Sure thing!|That won't be a problem.
+xin ku le|辛苦了|수고하셨어요.|고생했어!|고생 많으셨습니다.|お疲れさまです。|お疲れ！|お疲れさまでございます。|Thanks for your hard work.|Thanks for all your hard work!|Thank you for all your hard work.
+ma fan ni le|麻烦你了|번거롭게 해 드려 죄송해요.|부탁 좀 할게.|번거롭게 해 드려 죄송합니다.|お手数をおかけします。|手間をかけてごめんね。|お手数をおかけいたします。|Thanks for your help.|Thanks for helping out!|I appreciate your assistance.
+hao de|好的|알겠어요.|알았어!|알겠습니다.|わかりました。|うん、わかった！|承知いたしました。|Okay.|Got it!|Certainly.
+hao|好|좋아요.|좋아!|좋습니다.|はい。|うん！|はい。|Okay.|Sure!|All right.
+hao a|好啊|좋아요.|좋아!|좋습니다.|いいですね！|いいね！|よろしいですね。|Sounds good!|Sounds great!|That sounds good to me.
+ke yi|可以|돼요.|돼!|가능합니다.|大丈夫です。|いいよ。|問題ございません。|Sure.|Sure!|Certainly.
+ke yi ma|可以吗|괜찮을까요?|돼?|가능할까요?|いいですか？|いい？|よろしいでしょうか？|Is that okay?|Is that cool?|Would that be acceptable?
+bu ke yi|不可以|안 돼요.|안 돼.|안 됩니다.|だめです。|だめだよ。|いたしかねます。|No, you can't.|Nope, you can't.|I'm afraid that's not possible.
+ming bai le|明白了|알겠어요.|알았어!|알겠습니다.|わかりました。|わかった。|承知いたしました。|I understand.|Got it!|Understood.
+wo zhi dao le|我知道了|알겠어요.|알았어!|알겠습니다.|わかりました。|わかったよ。|承知いたしました。|I see.|Got it.|Understood.
+wo bu zhi dao|我不知道|잘 모르겠어요.|모르겠어.|잘 모르겠습니다.|わかりません。|わからない。|存じません。|I don't know.|No idea.|I'm afraid I don't know.
+wo bu ming bai|我不明白|이해가 안 돼요.|이해가 안 돼.|이해가 되지 않습니다.|よくわかりません。|よくわからない。|よくわかりません。|I don't understand.|I don't get it.|I'm afraid I don't understand.
+zhen de ma|真的吗|정말이에요?|진짜?|정말입니까?|本当ですか？|本当に？|本当でしょうか？|Really?|For real?|Is that correct?
+tai hao le|太好了|정말 좋네요!|너무 좋다!|정말 잘됐습니다.|よかったです！|やった！|何よりです。|That's great!|Awesome!|That's excellent news.
+ni zai ma|你在吗|지금 계세요?|있어?|지금 자리에 계십니까?|今いますか？|今いる？|今いらっしゃいますか？|Are you there?|You there?|Are you available?
+ni zai gan ma|你在干嘛|뭐 하고 있어요?|뭐 해?|무엇을 하고 계십니까?|今、何をしていますか？|今何してる？|今、何をなさっていますか？|What are you doing?|What are you up to?|What are you working on?
+ni zai zuo shen me|你在做什么|뭐 하고 있어요?|뭐 해?|무엇을 하고 계십니까?|今、何をしていますか？|今何してる？|今、何をなさっていますか？|What are you doing?|What are you up to?|What are you working on?
+ni zai na li|你在哪里|지금 어디예요?|어디야?|지금 어디에 계십니까?|今どこにいますか？|今どこ？|今どちらにいらっしゃいますか？|Where are you?|Where are you now?|Where are you currently?
+ni zai na|你在哪|지금 어디예요?|어디야?|지금 어디에 계십니까?|今どこにいますか？|今どこ？|今どちらにいらっしゃいますか？|Where are you?|Where are you?|Where are you at the moment?
+ni you kong ma|你有空吗|시간 있어요?|시간 있어?|시간 괜찮으십니까?|お時間ありますか？|時間ある？|お時間はございますか？|Are you free?|Got a minute?|Are you available?
+ni xian zai you kong ma|你现在有空吗|지금 시간 있어요?|지금 시간 돼?|지금 시간 괜찮으십니까?|今、お時間ありますか？|今、暇？|今、お時間よろしいでしょうか？|Are you free right now?|Got a minute right now?|Are you available at the moment?
+ming tian you kong ma|明天有空吗|내일 시간 있어요?|내일 시간 돼?|내일 시간 괜찮으십니까?|明日、時間がありますか？|明日、空いてる？|明日、お時間はございますか？|Are you free tomorrow?|Free tomorrow?|Are you available tomorrow?
+ni ming tian you kong ma|你明天有空吗|내일 시간 있어요?|내일 시간 돼?|내일 시간 괜찮으십니까?|明日、時間がありますか？|明日、空いてる？|明日、お時間はございますか？|Are you free tomorrow?|Are you free tomorrow?|Would you be available tomorrow?
+wo zai lu shang|我在路上|지금 가고 있어요.|가는 중이야.|지금 가고 있습니다.|今、向かっています。|今向かってるよ。|ただいま向かっております。|I'm on my way.|On my way!|I'm on my way.
+wo kuai dao le|我快到了|거의 다 왔어요.|거의 다 왔어.|곧 도착합니다.|もうすぐ着きます。|もうすぐ着くよ。|まもなく到着いたします。|I'm almost there.|Almost there!|I'll be there shortly.
+wo ma shang dao|我马上到|금방 도착해요.|금방 갈게!|곧 도착하겠습니다.|すぐ着きます。|すぐ着くよ！|まもなく到着いたします。|I'll be there soon.|Be there in a minute!|I'll arrive shortly.
+wo dao le|我到了|도착했어요.|도착했어!|도착했습니다.|着きました。|着いたよ！|到着いたしました。|I'm here.|I'm here!|I've arrived.
+wo dao jia le|我到家了|집에 도착했어요.|집에 왔어.|집에 도착했습니다.|家に着きました。|家に着いたよ。|自宅に到着しました。|I'm home.|Just got home!|I've arrived home.
+wo hui lai le|我回来了|저 왔어요.|나 왔어!|다녀왔습니다.|ただいま。|ただいま！|ただいま戻りました。|I'm back.|I'm back!|I'm back now.
+huan ying hui lai|欢迎回来|잘 다녀왔어요?|잘 다녀왔어?|잘 다녀오셨습니까?|おかえりなさい。|おかえり！|おかえりなさいませ。|Welcome back!|Good to have you back!|Welcome back.
+wo chu men le|我出门了|저 이제 나가요.|나 이제 나가.|지금 나갑니다.|行ってきます。|行ってくるね！|行ってまいります。|I'm heading out.|I'm heading out now!|I'm leaving now.
+deng wo yi xia|等我一下|잠깐만 기다려 주세요.|잠깐만 기다려 줘.|잠시만 기다려 주시겠습니까?|ちょっと待ってください。|ちょっと待ってて。|少々お待ちいただけますか？|Wait for me a moment.|Wait up!|Could you please wait for me for a moment?
+qing shao deng|请稍等|잠시만요.|잠깐만!|잠시만 기다려 주세요.|少し待ってください。|ちょっと待ってね。|少々お待ちください。|One moment, please.|Hang on a sec.|Please give me a moment.
+deng yi xia|等一下|잠시만요.|잠깐만!|잠시만 기다려 주세요.|ちょっと待ってください。|ちょっと待って。|少々お待ちください。|Just a moment.|Hang on a sec.|One moment, please.
+lu shang xiao xin|路上小心|조심히 가요.|조심히 가!|조심히 가십시오.|気をつけてくださいね。|気をつけてね！|どうぞお気をつけて。|Have a safe trip!|Stay safe on the way!|Have a safe journey.
+zao dian xiu xi|早点休息|일찍 쉬세요.|일찍 쉬어.|일찍 쉬십시오.|早めに休んでくださいね。|早く休んでね。|どうぞ早めにお休みください。|Get some rest early tonight.|Get to bed early!|I hope you get some rest early tonight.
+wo yao shui jiao le|我要睡觉了|이제 잘게요.|나 이제 잘게.|이제 자러 가겠습니다.|そろそろ寝ます。|もう寝るね。|そろそろ休ませていただきます。|I'm going to bed.|I'm off to bed.|I'm going to bed now.
+wo jin tian hen lei|我今天很累|오늘 너무 피곤해요.|오늘 너무 피곤해.|오늘 많이 피곤합니다.|今日はとても疲れました。|今日はすごく疲れた。|今日は大変疲れました。|I'm really tired today.|I'm worn out today.|I'm very tired today.
+wo e le|我饿了|배고파요.|배고파.|배가 고픕니다.|お腹がすきました。|お腹すいた。|お腹がすきました。|I'm hungry.|I'm starving!|I'm feeling hungry.
+ni chi fan le ma|你吃饭了吗|밥 먹었어요?|밥 먹었어?|식사하셨습니까?|もうご飯を食べましたか？|もうご飯食べた？|もうお食事はお済みですか？|Have you eaten yet?|Did you eat yet?|Have you had a chance to eat yet?
+chi fan le ma|吃饭了吗|밥 먹었어요?|밥 먹었어?|식사하셨습니까?|もうご飯を食べましたか？|もうご飯食べた？|もうお食事はお済みですか？|Have you eaten yet?|Eaten yet?|Have you had a chance to eat yet?
+yi qi chi fan ba|一起吃饭吧|같이 밥 먹어요.|같이 밥 먹자!|함께 식사하시겠습니까?|一緒にご飯を食べましょう。|一緒にご飯食べよう！|ご一緒にお食事はいかがですか？|Let's get something to eat together.|Let's grab a bite!|Would you like to join me for a meal?
+wo men yi qi qu chi fan ba|我们一起去吃饭吧|같이 밥 먹어요.|같이 밥 먹자!|함께 식사하시겠습니까?|一緒にご飯を食べに行きましょう。|一緒にご飯食べに行こう！|ご一緒にお食事に行きませんか？|Let's go get something to eat together.|Let's grab a bite together!|Would you like to join me for a meal?
+wan shang yi qi chi fan ma|晚上一起吃饭吗|저녁 같이 먹을까요?|저녁 같이 먹을래?|저녁 식사 함께 하시겠습니까?|今晩、一緒にご飯を食べませんか？|夜、一緒にご飯食べる？|今晩、ご一緒にお食事はいかがですか？|Would you like to have dinner together tonight?|Want to grab dinner tonight?|Would you like to join me for dinner this evening?
+wo xiang he ka fei|我想喝咖啡|커피 마시고 싶어요.|커피 마시고 싶어.|커피를 마시고 싶습니다.|コーヒーが飲みたいです。|コーヒー飲みたいな。|コーヒーを飲みたいです。|I'd like some coffee.|I could go for a coffee.|I would like some coffee.
+hao chi|好吃|맛있어요!|맛있다!|맛있습니다.|おいしいです！|おいしい！|とてもおいしいです。|It's delicious!|Yum!|It's delicious.
+hen hao chi|很好吃|정말 맛있어요!|진짜 맛있어!|정말 맛있습니다.|とてもおいしいです。|すごくおいしい！|大変おいしいです。|It's really good!|This is so good!|It's absolutely delicious.
+wo kai dong le|我开动了|잘 먹을게요.|잘 먹을게!|잘 먹겠습니다.|いただきます。|いただきます！|いただきます。|I'm going to dig in.|Time to dig in!|I'll start eating now.
+wo chi bao le|我吃饱了|배불러요.|배불러.|배가 부릅니다.|お腹がいっぱいです。|お腹いっぱい。|お腹がいっぱいになりました。|I'm full.|I'm stuffed!|I've had enough to eat, thank you.
+wo xiang ni le|我想你了|보고 싶어요.|보고 싶어.|보고 싶습니다.|会いたいです。|会いたいな。|お会いしたいです。|I miss you.|Miss you!|I've missed you.
+wo xiang ni|我想你|보고 싶어요.|보고 싶어.|보고 싶습니다.|会いたいです。|会いたいよ。|お会いしたいです。|I miss you.|Miss you!|I miss you.
+wo ai ni|我爱你|사랑해요.|사랑해.|사랑합니다.|愛しています。|愛してる。|愛しています。|I love you.|Love you!|I love you.
+wo xi huan ni|我喜欢你|좋아해요.|좋아해.|좋아합니다.|好きです。|好きだよ。|あなたのことが好きです。|I like you.|I like you.|I like you.
+wo ye shi|我也是|저도요.|나도!|저도 그렇습니다.|私もです。|私も！|私も同じです。|Me too.|Same here!|I do too.
+wo ye xi huan ni|我也喜欢你|저도 좋아해요.|나도 좋아해.|저도 좋아합니다.|私もあなたが好きです。|私も好きだよ。|私もあなたのことが好きです。|I like you too.|I like you too!|I like you too.
+ni hen ke ai|你很可爱|정말 귀여워요.|너 진짜 귀엽다!|정말 귀여우십니다.|とてもかわいいですね。|すごくかわいいね。|とてもかわいらしいですね。|You're cute.|You're so cute!|You're very charming.
+jia you|加油|힘내세요!|힘내!|응원하겠습니다.|頑張ってください！|頑張って！|応援しております。|You can do it!|You've got this!|I know you can do it.
+sheng ri kuai le|生日快乐|생일 축하해요!|생일 축하해!|생일 축하드립니다.|お誕生日おめでとうございます！|誕生日おめでとう！|お誕生日、誠におめでとうございます。|Happy birthday!|Happy birthday!|Wishing you a very happy birthday.
+xin nian kuai le|新年快乐|새해 복 많이 받으세요!|새해 복 많이 받아!|새해 복 많이 받으십시오.|明けましておめでとうございます。|あけましておめでとう！|新年、明けましておめでとうございます。|Happy New Year!|Happy New Year!|Wishing you a happy New Year.
+zhou mo yu kuai|周末愉快|좋은 주말 보내세요!|주말 잘 보내!|즐거운 주말 보내십시오.|よい週末を！|楽しい週末を過ごしてね！|どうぞよい週末をお過ごしください。|Have a great weekend!|Enjoy your weekend!|I hope you have a pleasant weekend.
+jin tian tian qi bu cuo|今天天气不错|오늘 날씨가 좋네요.|오늘 날씨 좋다!|오늘 날씨가 참 좋습니다.|今日はいい天気ですね。|今日、いい天気だね！|本日はよいお天気ですね。|It's nice out today.|Nice day today!|The weather is quite pleasant today.
+jin tian tian qi hen hao|今天天气很好|오늘 날씨가 정말 좋아요.|오늘 날씨 진짜 좋다!|오늘 날씨가 정말 좋습니다.|今日はとてもいい天気です。|今日すごくいい天気だね。|本日はとてもよいお天気です。|The weather is great today.|It's gorgeous out today!|The weather is lovely today.
+jin tian tian qi zhen hao|今天天气真好|오늘 날씨가 정말 좋아요.|오늘 날씨 진짜 좋다!|오늘 날씨가 정말 좋습니다.|今日は本当にいい天気ですね。|今日は本当にいい天気だね。|本日は本当によいお天気ですね。|What a beautiful day!|Such a nice day today!|It's a beautiful day today.
+jin tian tian qi zen me yang|今天天气怎么样|오늘 날씨가 어때요?|오늘 날씨 어때?|오늘 날씨는 어떻습니까?|今日の天気はどうですか？|今日の天気はどう？|本日のお天気はいかがですか？|What's the weather like today?|How's the weather today?|What is the weather like today?
+jin tian xia yu le|今天下雨了|오늘 비가 왔어요.|오늘 비 왔어.|오늘 비가 왔습니다.|今日は雨が降りました。|今日、雨が降ったよ。|本日は雨が降りました。|It rained today.|We got some rain today.|It rained today.
+wo shi zhong guo ren|我是中国人|저는 중국 사람이에요.|나 중국 사람이야.|저는 중국인입니다.|中国人です。|中国人だよ。|中国出身です。|I'm Chinese.|I'm Chinese.|I'm from China.
+ni hui shuo zhong wen ma|你会说中文吗|중국어 할 줄 알아요?|중국어 할 줄 알아?|중국어를 하실 수 있으십니까?|中国語を話せますか？|中国語、話せる？|中国語はお話しになれますか？|Do you speak Chinese?|Can you speak Chinese?|Do you speak Chinese?
+qing shuo man yi dian|请说慢一点|좀 천천히 말해 주세요.|좀 천천히 말해 줘.|조금 천천히 말씀해 주시겠습니까?|もう少しゆっくり話してください。|もう少しゆっくり話して。|もう少しゆっくりお話しいただけますか？|Could you speak a little more slowly?|Can you slow down a bit?|Could you please speak a little more slowly?
+qing zai shuo yi bian|请再说一遍|다시 한번 말해 주세요.|다시 한번 말해 줘.|다시 한번 말씀해 주시겠습니까?|もう一度言ってください。|もう一回言って。|もう一度おっしゃっていただけますか？|Could you say that again?|Can you say that again?|Could you please repeat that?
+wo ting bu dong|我听不懂|잘 못 알아듣겠어요.|못 알아듣겠어.|잘 알아듣지 못하겠습니다.|聞き取れません。|聞き取れない。|聞き取れませんでした。|I don't understand what you're saying.|I can't follow.|I'm afraid I'm having trouble following you.
+zhe ge duo shao qian|这个多少钱|이거 얼마예요?|이거 얼마야?|이것은 얼마입니까?|これはいくらですか？|これ、いくら？|こちらはおいくらでしょうか？|How much is this?|How much is this one?|Could you tell me how much this costs?
+qing wen ce suo zai na li|请问厕所在哪里|화장실이 어디예요?|화장실 어디야?|화장실이 어디에 있습니까?|すみません、トイレはどこですか？|トイレってどこ？|恐れ入りますが、お手洗いはどちらですか？|Excuse me, where's the restroom?|Where's the bathroom?|Excuse me, could you tell me where the restroom is?
+ce suo zai na li|厕所在哪里|화장실이 어디예요?|화장실 어디야?|화장실이 어디에 있습니까?|トイレはどこですか？|トイレはどこ？|お手洗いはどちらですか？|Where's the restroom?|Where's the bathroom?|Where is the restroom, please?
+che zhan zai na li|车站在哪里|역이 어디예요?|역이 어디야?|역이 어디에 있습니까?|駅はどこですか？|駅はどこ？|駅はどちらでしょうか？|Where's the station?|Where's the station?|Could you tell me where the station is?
+qing wen che zhan zai na li|请问车站在哪里|역이 어디예요?|역이 어디야?|역이 어디에 있습니까?|すみません、駅はどこですか？|駅ってどこ？|恐れ入りますが、駅はどちらでしょうか？|Excuse me, where's the station?|Where's the station?|Excuse me, could you tell me where the station is?
+qing gei wo yi bei shui|请给我一杯水|물 한 잔 주세요.|물 한 잔 줘.|물 한 잔 부탁드립니다.|お水を一杯ください。|水を一杯ちょうだい。|お水を一杯いただけますか？|Could I have a glass of water, please?|Can I get a glass of water?|May I have a glass of water, please?
+qing jie zhang|请结账|계산해 주세요.|계산 부탁해.|계산 부탁드립니다.|お会計をお願いします。|お会計、お願い。|お会計をお願いいたします。|Could I get the check, please?|Can we get the check?|May I have the bill, please?
+ke yi shua ka ma|可以刷卡吗|카드로 결제할 수 있어요?|카드 돼?|카드 결제가 가능합니까?|カードで払えますか？|カード使える？|カードは使えますでしょうか？|Can I pay by card?|Do you take cards?|May I pay by card?
+wo mi lu le|我迷路了|길을 잃었어요.|길을 잃었어.|길을 잃었습니다.|道に迷いました。|道に迷っちゃった。|道に迷ってしまいました。|I'm lost.|I got lost.|I'm afraid I've lost my way.
+ni jiao shen me ming zi|你叫什么名字|이름이 뭐예요?|이름이 뭐야?|성함이 어떻게 되십니까?|お名前は何ですか？|名前は何ていうの？|お名前を伺ってもよろしいでしょうか？|What's your name?|What's your name?|May I ask your name?
+wo zai xue ying yu|我在学英语|영어를 배우고 있어요.|영어 배우고 있어.|영어를 배우고 있습니다.|英語を勉強しています。|英語を勉強してるよ。|英語を勉強しております。|I'm learning English.|I'm learning English!|I'm studying English.
+wo bu hui shuo ying yu|我不会说英语|영어를 못해요.|영어 못해.|영어를 하지 못합니다.|英語が話せません。|英語は話せないよ。|英語を話すことができません。|I don't speak English.|I can't speak English.|I'm afraid I don't speak English.
+wo de ying yu bu tai hao|我的英语不太好|||||||My English isn't very good.|My English isn't great.|I'm not very fluent in English.
+ni hui shuo ying yu ma|你会说英语吗|||||||Do you speak English?|Can you speak English?|Do you speak English?
+wo xiang qu lun dun|我想去伦敦|||||||I'd like to go to London.|I want to go to London!|I would like to visit London.
+wo xiang qu mei guo|我想去美国|||||||I'd like to go to the US.|I want to go to the US.|I would like to visit the United States.
+ni lai zi na li|你来自哪里|||||||Where are you from?|Where are you from?|May I ask where you're from?
+wo lai zi zhong guo|我来自中国|||||||I'm from China.|I'm from China.|I come from China.
+zhe shi shen me yi si|这是什么意思|||||||What does this mean?|What's this mean?|Could you tell me what this means?
+zhe ge yong ying yu zen me shuo|这个用英语怎么说|||||||How do you say this in English?|How do you say this in English?|Could you tell me how to say this in English?
+ni neng bang wo ma|你能帮我吗|||||||Can you help me?|Can you give me a hand?|Could you please help me?
+qing bang wo yi xia|请帮我一下|||||||Could you help me out?|Give me a hand, please.|Could you please assist me?
+wo xiang wen yi xia|我想问一下|||||||I'd like to ask a question.|Can I ask you something?|May I ask you a question?
+wo mei ting qing|我没听清|||||||I didn't catch that.|I missed that.|I'm sorry, I didn't quite catch that.
+ni ting de jian ma|你听得见吗|||||||Can you hear me?|Can you hear me okay?|Can you hear me clearly?
+wo ting bu jian ni shuo hua|我听不见你说话|||||||I can't hear you.|I can't hear you.|I'm afraid I can't hear you.
+wo men ji dian jian|我们几点见|||||||What time should we meet?|What time are we meeting?|What time would be convenient for us to meet?
+wo men zai na li jian|我们在哪里见|||||||Where should we meet?|Where are we meeting?|Where would you like to meet?
+ming tian ji dian jian|明天几点见|||||||What time should we meet tomorrow?|What time are we meeting tomorrow?|What time would you like to meet tomorrow?
+wo men ming tian jian|我们明天见|내일 봐요.|내일 봐!|내일 뵙겠습니다.||||See you tomorrow!|See you tomorrow!|I'll see you tomorrow.
+wo hui wan yi dian dao|我会晚一点到|||||||I'll be a little late.|I'm running a bit late.|I'll arrive a little later than planned.
+wo chi dao le|我迟到了|||||||I'm late.|I'm late!|I'm running late.
+ni xian qu ba|你先去吧|||||||Go ahead without me.|Go on ahead.|Please go ahead without me.
+ni xian mang ba|你先忙吧|||||||I'll let you get back to it.|I'll let you get back to it!|I'll let you get back to your work.
+wo xian zou le|我先走了|||||||I'll get going now.|I'm heading out!|I'll be leaving now.
+wo xian qu mang le|我先去忙了|||||||I'd better get back to work.|Back to work for me!|I'll get back to work now.
+wan dian liao|晚点聊|||||||Talk to you later.|Chat later!|Let's speak later.
+wo wan dian lian xi ni|我晚点联系你|||||||I'll get in touch later.|I'll message you later.|I'll contact you later.
+wo xian zai zai kai hui|我现在在开会|||||||I'm in a meeting right now.|In a meeting right now.|I'm currently in a meeting.
+wo xian zai you dian mang|我现在有点忙|||||||I'm a little busy right now.|I'm a bit tied up right now.|I'm a little busy at the moment.
+wo shou dao le|我收到了|||||||I got it.|Got it!|I've received it.
+shou dao|收到|||||||Got it.|Got it!|Received.
+qing fa gei wo|请发给我|||||||Please send it to me.|Can you send it over?|Could you please send it to me?
+qing cha shou|请查收|||||||Please check that you've received it.|Please take a look.|Please confirm receipt.
+qing que ren yi xia|请确认一下|||||||Please confirm.|Can you double-check?|Could you please confirm?
+qi dai ni de hui fu|期待你的回复|||||||I look forward to hearing from you.|Hope to hear from you soon!|I look forward to your reply.
+gan xie ni de bang zhu|感谢你的帮助|||||||Thank you for your help.|Thanks for helping out!|Thank you for your assistance.
+xie xie ni de bang zhu|谢谢你的帮助|||||||Thank you for your help.|Thanks for the help!|Thank you for your assistance.
+bao qian hui fu wan le|抱歉回复晚了|||||||Sorry for the late reply.|Sorry for getting back to you so late!|I apologize for the delayed response.
+zhou yi jian|周一见|||||||See you on Monday!|See you Monday!|I'll see you on Monday.
+mei guan xi bu zhao ji|没关系不着急|||||||It's okay, there's no rush.|No worries, take your time!|That's quite all right. There's no rush.
+bu zhao ji|不着急|||||||There's no rush.|No rush!|There's no hurry.
+man man lai|慢慢来|||||||Take your time.|Take it easy!|Please take your time.
+qing wen di tie zhan zai na li|请问地铁站在哪里|||||||Excuse me, where's the subway station?|Where's the subway station?|Excuse me, could you tell me where the subway station is?
+wo yao qu ji chang|我要去机场|||||||I need to go to the airport.|I'm heading to the airport.|I need to get to the airport.
+wo xiang dian can|我想点餐|||||||I'd like to order, please.|Can I order?|I'm ready to order, please.
+ke yi da bao ma|可以打包吗|||||||Can I get this to go?|Can I take this to go?|Could you pack this up for me, please?
+wo xiang yao yi bei ka fei|我想要一杯咖啡|||||||I'd like a cup of coffee.|I'd love a coffee.|I would like a cup of coffee, please.
+ni jin tian guo de zen me yang|你今天过得怎么样|||||||How was your day?|How was your day?|How has your day been?
+wan shang hao ya|晚上好呀|||||||Good evening!|Hey, good evening!|Good evening.
+zhu ni hao yun|祝你好运|||||||Good luck!|Fingers crossed for you!|I wish you the best of luck.
+zhu ni yi lu ping an|祝你一路平安|||||||Have a safe trip!|Safe travels!|I wish you a safe journey.
+zhao gu hao zi ji|照顾好自己|||||||Take care of yourself.|Take care!|Please take good care of yourself.
+ni hao shi jie|你好世界|안녕하세요, 세상!|안녕, 세상아!|안녕하세요, 세상.|こんにちは、世界！|やあ、世界！|こんにちは、世界。|Hello, world!|Hey, world!|Hello, world.
+ni hao hen gao xing ren shi ni|你好很高兴认识你|||||||Hello, nice to meet you!|Hey, great to meet you!|Hello, it's a pleasure to meet you.
+ni hao ni jiao shen me ming zi|你好你叫什么名字|||||||Hi, what's your name?|Hey, what's your name?|Hello, may I ask your name?
+wo xiang xue ying yu|我想学英语|||||||I want to learn English.|I want to learn English!|I would like to learn English.
+wo xiang lian xi ying yu|我想练习英语|||||||I'd like to practice my English.|I want to practice my English!|I would like to practice my English.
+qing wen ni hui shuo zhong wen ma|请问你会说中文吗|||||||Excuse me, do you speak Chinese?|Hey, do you speak Chinese?|Excuse me, may I ask if you speak Chinese?
+ni neng ting dong wo shuo de hua ma|你能听懂我说的话吗|||||||Can you understand what I'm saying?|Can you understand me?|Are you able to understand what I'm saying?
+wo men ke yi zuo peng you ma|我们可以做朋友吗|||||||Can we be friends?|Want to be friends?|Would you like to be friends?
+zhou mo you kong ma|周末有空吗|||||||Are you free this weekend?|Free this weekend?|Would you be available this weekend?
+wo men yi qi qu he ka fei ba|我们一起去喝咖啡吧|||||||Let's get coffee together.|Let's grab a coffee!|Would you like to join me for coffee?
+wo ke yi wen ni yi ge wen ti ma|我可以问你一个问题吗|||||||Can I ask you a question?|Can I ask you something?|May I ask you a question?
+wo hui jin kuai hui fu ni|我会尽快回复你|||||||I'll get back to you as soon as I can.|I'll get back to you ASAP.|I will respond as soon as possible.
+wo xiang qu ri ben|我想去日本|일본에 가고 싶어요.|일본에 가고 싶어.|일본에 가고 싶습니다.|日本に行きたいです。|日本に行きたいな。|日本に行きたいと思っています。|I'd like to go to Japan.|I want to go to Japan!|I would like to visit Japan.
+wo zai xue ri yu|我在学日语|일본어를 배우고 있어요.|일본어 배우고 있어.|일본어를 배우고 있습니다.|日本語を勉強しています。|日本語を勉強してるよ。|日本語を勉強しております。|I'm learning Japanese.|I'm learning Japanese!|I'm studying Japanese.
+wo bu hui shuo ri yu|我不会说日语|일본어를 못해요.|일본어 못해.|일본어를 하지 못합니다.|日本語が話せません。|日本語、話せないんだ。|日本語を話すことができません。|I don't speak Japanese.|I can't speak Japanese.|I'm afraid I don't speak Japanese.
+wo xiang qu han guo|我想去韩国|한국에 가고 싶어요.|한국에 가고 싶어.|한국에 가고 싶습니다.|韓国に行きたいです。|韓国に行きたいな。|韓国に行きたいと思っています。|I'd like to go to Korea.|I want to go to Korea!|I would like to visit Korea.
+wo zai xue han yu|我在学韩语|한국어를 배우고 있어요.|한국어 배우고 있어.|한국어를 배우고 있습니다.|韓国語を勉強しています。|韓国語を勉強してるよ。|韓国語を勉強しております。|I'm learning Korean.|I'm learning Korean!|I'm studying Korean.
+wo bu hui shuo han yu|我不会说韩语|한국어를 못해요.|한국어 못해.|한국어를 하지 못합니다.|韓国語が話せません。|韓国語は話せないよ。|韓国語を話すことができません。|I don't speak Korean.|I can't speak Korean.|I'm afraid I don't speak Korean.

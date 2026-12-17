@@ -1,0 +1,10 @@
+__build_info:
+  rime_version: 1.18.0
+  timestamps:
+    default: 1797497623
+    default.custom: 0
+config_version: 1.0
+menu:
+  page_size: 12
+schema_list:
+  - schema: pinyin_simp
