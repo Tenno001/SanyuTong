@@ -42,7 +42,7 @@ internal sealed class Broker : IDisposable {
         acl.SetAccessRuleProtection(true,false);
         acl.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid,null),PipeAccessRights.FullControl,AccessControlType.Deny));
         acl.AddAccessRule(new PipeAccessRule(WindowsIdentity.GetCurrent().User,PipeAccessRights.FullControl,AccessControlType.Allow));
-        pipeName="SanyuTip.100."+Process.GetCurrentProcess().SessionId+testSuffix;
+        pipeName="SanyuTip.110."+Process.GetCurrentProcess().SessionId+testSuffix;
         decoder=new Decoder(Path.Combine(root,"Rime"));
     }
     NamedPipeServerStream Create(){return new NamedPipeServerStream(pipeName,PipeDirection.InOut,16,PipeTransmissionMode.Message,PipeOptions.Asynchronous,4096,8192,acl);}

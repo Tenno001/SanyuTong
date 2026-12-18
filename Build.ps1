@@ -17,7 +17,7 @@ $release=(New-Item "$build\Release" -ItemType Directory).FullName
 $src=Join-Path $PSScriptRoot 'src'
 $stub="$build\Bootstrap.exe"
 $manifest="$build\Files.txt"
-$file='SanyuTong-1.0.0-win-x64.exe'
+$file='SanyuTong-1.1.0-win-x64.exe'
 $setup=Join-Path $release $file
 function Invoke-Pack {
     & $Python -B "$src\pack.py" @args
@@ -37,11 +37,15 @@ if($Tests){
 Invoke-Pack manifest $stage $manifest
 Push-Location $src
 try {
-    & "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:Trio.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:Microsoft.CSharp.dll "/resource:$manifest,Files.txt" "/out:$stub" Setup.cs
+    & "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:Trio.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:Microsoft.CSharp.dll "/resource:$manifest,Files.txt" "/out:$stub" Setup.cs Logon.cs
     if($LASTEXITCODE){throw 'Installer compilation failed'}
 } finally {Pop-Location}
 Invoke-Pack pack $stage $stub $setup
 $proc=Start-Process -FilePath $setup -ArgumentList '--verify' -PassThru -Wait -WindowStyle Hidden
 if($proc.ExitCode -ne 0){throw "Installer verification failed ($($proc.ExitCode))"}
-((Get-FileHash -LiteralPath $setup).Hash.ToLowerInvariant()+'  '+$file) | Set-Content -LiteralPath "$release\SHA256SUMS.txt" -Encoding ascii
+$portable=Join-Path $release ($file.Replace('-win-x64.exe','-portable-win-x64.zip'))
+Invoke-Pack portable $stage $portable
+@($setup,$portable) | ForEach-Object {
+    (Get-FileHash -LiteralPath $_).Hash.ToLowerInvariant()+'  '+(Split-Path -Leaf $_)
+} | Set-Content -LiteralPath "$release\SHA256SUMS.txt" -Encoding ascii
 Write-Output "Verified package: $release"

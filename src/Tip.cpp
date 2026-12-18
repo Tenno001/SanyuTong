@@ -1,8 +1,8 @@
 #include "Edit.h"
-#include "Panel.h"
+#include "HostList.h"
 HMODULE module=nullptr;
 LONG objects=0;
-struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink,ITfThreadFocusSink,Counted {
+struct Service final:ProcessorEx,ITfKeyEventSink,ITfThreadMgrEventSink,ITfThreadFocusSink,Counted {
     LIFETIME()
     Ref<ITfThreadMgr> mgr;Ref<ITfContext> composing;
     DWORD events=TF_INVALID_COOKIE,focus=TF_INVALID_COOKIE;
@@ -12,20 +12,72 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID id,void** pp) override{
         if(!pp)return E_POINTER;*pp=nullptr;
         if(id==IID_IUnknown||id==IID_ITfTextInputProcessor)*pp=static_cast<ITfTextInputProcessor*>(this);
+        if(id==TipExId)*pp=static_cast<ProcessorEx*>(this);
         if(id==IID_ITfKeyEventSink)*pp=static_cast<ITfKeyEventSink*>(this);
         if(id==IID_ITfThreadMgrEventSink)*pp=static_cast<ITfThreadMgrEventSink*>(this);
         if(id==IID_ITfThreadFocusSink)*pp=static_cast<ITfThreadFocusSink*>(this);
         if(!*pp)return E_NOINTERFACE;AddRef();return S_OK;
     }
+    Ref<ITfUIElementMgr> ui;
+    Ref<CandidateView> candidates;
+    DWORD element=0;
+    bool inBegin=false,hostRequired=false,localPanel=false;
+    void endCandidates(){
+        localPanel=false;
+        if(!candidates)return;
+        DWORD id=element;
+        candidates->detach();candidates.reset();
+        if(ui)ui->EndUIElement(id);
+    }
+    bool beginCandidates(){
+        if(!ui||localPanel||candidates)return true;
+        if(inBegin||!composing)return false;
+        Ref<ITfUIElementMgr> manager;manager.retain(ui.p);
+        Ref<CandidateView> view;view.p=new CandidateView();
+        if(FAILED(composing->GetDocumentMgr(&view->doc.p))||!view->doc)return false;
+        view->snapshot(panel);
+        BOOL show=TRUE;DWORD id=0;
+        inBegin=true;
+        HRESULT hr=manager->BeginUIElement(view.p,&show,&id);
+        inBegin=false;
+        // An ordinary text field may not implement the optional UI manager.
+        // Never show a fallback popup if the application requires UI elements.
+        if(hr!=S_OK){
+            if(hostRequired||!composing||!ui||origin!=GetFocus())return false;
+            localPanel=true;
+            return true;
+        }
+        if(!composing||!ui||origin!=GetFocus()){
+            view->detach();manager->EndUIElement(id);return false;
+        }
+        candidates.retain(view.p);element=id;
+        view->panel=&panel;view->visible=!!show;
+        return true;
+    }
+    void display(){
+        if(!ui||localPanel){panel.display();return;}
+        if(!candidates)return;
+        candidates->snapshot(panel);
+        if(candidates->visible)panel.display();
+        ui->UpdateUIElement(element);
+    }
     void cancel(){
         link.close();panel.kind.clear();pending=browsing=false;panel.hide();panel.reset();
-        requested=panel.lang=-1;delayedCycles=0;panel.tone.clear();panel.raw.clear();panel.split.clear();panel.translated.clear();panel.notice.clear();origin=nullptr;composing.reset();
+        requested=panel.lang=-1;delayedCycles=0;panel.tone.clear();panel.raw.clear();panel.split.clear();panel.translated.clear();panel.notice.clear();origin=nullptr;composing.reset();endCandidates();
     }
     void lost(){cancel();std::fill_n(down,256,false);}
     HRESULT STDMETHODCALLTYPE Activate(ITfThreadMgr* m,TfClientId id) override {
+        return ActivateEx(m,id,0);
+    }
+    HRESULT STDMETHODCALLTYPE ActivateEx(ITfThreadMgr* m,TfClientId id,DWORD flags) override {
         if(!m||mgr)return E_INVALIDARG;
-        Ref<ITfThreadMgrEx> ex;DWORD flags=0;
-        if(ex.from(m,IID_ITfThreadMgrEx)&&SUCCEEDED(ex->GetActiveFlags(&flags))&&(flags&(TF_TMF_SECUREMODE|TF_TMF_UIELEMENTENABLEDONLY)))return E_ACCESSDENIED;
+        Ref<ITfThreadMgrEx> ex;DWORD activeFlags=0;
+        if(ex.from(m,IID_ITfThreadMgrEx)&&SUCCEEDED(ex->GetActiveFlags(&activeFlags)))flags|=activeFlags;
+        if(flags&TF_TMF_SECUREMODE)return E_ACCESSDENIED;
+        // Applications can subscribe to candidate updates even without the
+        // UI-only flag. Negotiate ownership for every composition.
+        hostRequired=(flags&TF_TMF_UIELEMENTENABLEDONLY)!=0;
+        if(!ui.from(m,ElementMgrId)&&hostRequired)return E_NOINTERFACE;
         mgr.retain(m);tid=id;Ref<ITfKeystrokeMgr> keys;Ref<ITfSource> s;
         if(!keys.from(m,IID_ITfKeystrokeMgr)||!s.from(m,IID_ITfSource)){Deactivate();return E_NOINTERFACE;}
         HRESULT hr=s->AdviseSink(IID_ITfThreadMgrEventSink,static_cast<ITfThreadMgrEventSink*>(this),&events);
@@ -45,7 +97,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
             if(events!=TF_INVALID_COOKIE)s->UnadviseSink(events);
             if(focus!=TF_INVALID_COOKIE)s->UnadviseSink(focus);
         }
-        events=focus=TF_INVALID_COOKIE;mgr.reset();return S_OK;
+        events=focus=TF_INVALID_COOKIE;ui.reset();mgr.reset();return S_OK;
     }
     HRESULT STDMETHODCALLTYPE OnSetFocus(BOOL first) override{if(!first)lost();return S_OK;}
     HRESULT STDMETHODCALLTYPE OnSetFocus(ITfDocumentMgr*,ITfDocumentMgr*) override{lost();return S_OK;}
@@ -90,7 +142,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
     }
     bool ensure(){
         if(panel.window)return true;
-        wchar_t name[96];swprintf(name,96,L"SanyuTip.100.Panel.%p",(void*)module);
+        wchar_t name[96];swprintf(name,96,L"SanyuTip.110.Panel.%p",(void*)module);
         WNDCLASS wc{};wc.hInstance=module;wc.lpfnWndProc=Proc;wc.lpszClassName=name;
         if(!RegisterClass(&wc)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)return false;
         panel.window=CreateWindowEx(WS_EX_LAYERED|WS_EX_TOOLWINDOW|WS_EX_NOACTIVATE|WS_EX_TOPMOST|WS_EX_TRANSPARENT,name,L"三语通候选",WS_POPUP,0,0,0,0,nullptr,nullptr,module,nullptr);
@@ -104,7 +156,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
         link.close();panel.kind.clear();panel.translated.clear();
         panel.notice=L"正在识别拼音…";pending=true;since=GetTickCount64();
         if(browse){pending=false;send();}
-        panel.display();SetTimer(panel.window,1,35,nullptr);
+        SetTimer(panel.window,1,35,nullptr);display();
     }
     void send(){
         wstring msg=panel.foreignMode?(browsing?L"B":L"T"):L"C";
@@ -122,7 +174,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
                 pending=false;panel.notice=link.reason();
                 if(link.code)panel.notice+=L" ("+std::to_wstring(link.code)+L")";
             }
-            panel.display();
+            display();
         }
     }
     void tick(){
@@ -138,7 +190,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
             const int page=_wtoi(f[6].c_str()),total=_wtoi(f[7].c_str());
             const int count=int(f.size())-8;
             if(page!=panel.page||total<1||total>100000||panel.sel>=count||count!=std::min(Panel::pageSize,total-panel.page*Panel::pageSize)){
-                link.close();panel.reset();panel.notice=L"候选已变化，请按 F8 刷新";panel.display();return;
+                link.close();panel.reset();panel.notice=L"候选已变化，请按 F8 刷新";display();return;
             }
             panel.total=total;
             panel.font=std::clamp(_wtoi(f[1].c_str()),14,26);panel.opacity=std::clamp(_wtoi(f[2].c_str()),75,100);
@@ -146,7 +198,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
             if(f[4].size()<2||f[4][0]<L'0'||f[4][0]>L'2'){cancel();return;}
             panel.lang=f[4][0]-L'0';panel.tone=f[4].substr(1);panel.split=f[5];panel.zh.assign(f.begin()+8,f.end());
             if(panel.foreignMode&&!browsing){
-                if(requested>=0&&requested!=panel.lang){link.close();panel.notice=L"设置已变化，请按 F8 刷新";panel.display();return;}
+                if(requested>=0&&requested!=panel.lang){link.close();panel.notice=L"设置已变化，请按 F8 刷新";display();return;}
                 requested=-1;
                 if(delayedCycles){requested=panel.lang=(panel.lang+delayedCycles)%3;delayedCycles=0;panel.tone.clear();queue();return;}
             }
@@ -162,7 +214,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
                 panel.notice=f[1];
             }
         }
-        panel.display();
+        display();
     }
     static bool pressed(int code){return (GetKeyState(code)&0x8000)!=0;}
     static bool toggle(WPARAM k){return k==VK_OEM_1&&pressed(VK_CONTROL)&&!pressed(VK_MENU)&&!pressed(VK_SHIFT);}
@@ -182,7 +234,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
         if(pressed(VK_CONTROL)||pressed(VK_MENU))return false;
         if(!pressed(VK_SHIFT)&&k>='A'&&k<='Z'&&!(GetKeyState(VK_CAPITAL)&1)){
             if(!panel.raw.empty())return true;
-            HANDLE ready=OpenEventW(SYNCHRONIZE,FALSE,L"Local\\SanyuTIP.100.Ready");
+            HANDLE ready=OpenEventW(SYNCHRONIZE,FALSE,L"Local\\SanyuTIP.110.Ready");
             if(!ready)return false;
             bool ok=WaitForSingleObject(ready,0)==WAIT_OBJECT_0;CloseHandle(ready);return ok;
         }
@@ -196,9 +248,10 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
         if(!wants(k)){if(k!=VK_CONTROL&&k!=VK_SHIFT&&k!=VK_MENU)cancel();return false;}
         if(!allowed(c)||edit(c)!=S_OK||!ensure()){lost();return false;}
         if(!composing){composing.retain(c);origin=GetFocus();}
+        if(!beginCandidates()){lost();return false;}
         if(toggle(k)){
             requested=-1;delayedCycles=0;panel.reset();if(!(lp&(1LL<<30)))panel.foreignMode=!panel.foreignMode;
-            queue();if(panel.raw.empty()){panel.notice=panel.foreignMode?L"已切换为译文输出":L"已切换为中文输出";panel.display();}return true;
+            queue();if(panel.raw.empty()){panel.notice=panel.foreignMode?L"已切换为译文输出":L"已切换为中文输出";display();}return true;
         }
         if(k==VK_ESCAPE){cancel();return true;}
         if(k==VK_F6){
@@ -206,7 +259,7 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
             // Coalesce rapid presses and preserve the selected row / character edit.
             if(panel.lang<0){delayedCycles=(delayedCycles+1)%3;if(!link.active()&&!pending)queue();return true;}
             requested=panel.lang=(panel.lang+1)%3;panel.tone.clear();
-            queue();panel.notice=L"正在切换语言…";panel.display();return true;
+            queue();panel.notice=L"正在切换语言…";display();return true;
         }
         if(k==VK_LEFT||k==VK_RIGHT){
             int n=panel.editable();
@@ -235,14 +288,14 @@ struct Service final:ITfTextInputProcessor,ITfKeyEventSink,ITfThreadMgrEventSink
             else if(panel.sel<int(panel.zh.size()))text=panel.zh[panel.sel];
             if(!text.empty()){
                 if(edit(c,text)==S_OK)cancel();
-                else {panel.translated.clear();panel.notice=L"当前输入框未接受文字，Esc 取消";panel.display();}
+                else {panel.translated.clear();panel.notice=L"当前输入框未接受文字，Esc 取消";display();}
             }
             return true;
         }
         if(k==VK_F8){if(!(lp&(1LL<<30)))queue();return true;}
         auto mark=punctuation(k);
         if(!mark&&k>='1'&&k<='9'){
-            int i=int(k-'1');if(i<int(panel.zh.size())){panel.sel=i;if(panel.foreignMode)queue();else panel.display();}return true;
+            int i=int(k-'1');if(i<int(panel.zh.size())){panel.sel=i;if(panel.foreignMode)queue();else display();}return true;
         }
         if(k==VK_BACK)panel.raw.pop_back();
         else if(panel.raw.size()<100)panel.raw+=mark?mark:wchar_t(L'a'+k-'A');

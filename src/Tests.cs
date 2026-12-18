@@ -66,5 +66,19 @@ internal static class Tests {
             var rev=new Revision();int n;var token=rev.Begin(out n);rev.Reset();Check(!rev.Current(n)&&token.IsCancellationRequested,"superseded result cancelled");
         }
     }
-    public static int Main(string[] args){try{Console.OutputEncoding=new UTF8Encoding(false);Test(args[0]).GetAwaiter().GetResult();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
+    static void TestLogon(string dir){
+        var temp=System.IO.Path.Combine(dir,"startup");
+        var exe=typeof(Logon).Assembly.Location;
+        Check(!Logon.ReadOrChange(temp,exe,null),"clean profile");
+        Logon.ReadOrChange(temp,exe,true);
+        Check(Logon.ReadOrChange(temp,exe,null),"quiet startup shortcut");
+        Logon.ReadOrChange(temp,exe,true);
+        Check(System.IO.Directory.GetFiles(temp).Length==1,"no duplicate shortcuts");
+        Logon.ReadOrChange(temp,exe+".other",false);
+        Check(Logon.ReadOrChange(temp,exe,null),"foreign shortcut retained");
+        Logon.ReadOrChange(temp,exe,false);
+        Check(!Logon.ReadOrChange(temp,exe,null),"startup removed");
+    }
+    [STAThread]
+    public static int Main(string[] args){try{Console.OutputEncoding=new UTF8Encoding(false);TestLogon(args[0]);Test(args[0]).GetAwaiter().GetResult();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
 }}

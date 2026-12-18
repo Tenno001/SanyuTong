@@ -20,7 +20,7 @@ struct Channel {
         case State::Offline:return L"引擎未连接 · 请检查托盘后按 F8";
         case State::Busy:return L"引擎连接繁忙 · F8 重试";
         case State::Access:return L"此窗口无权连接 · 请在普通窗口测试";
-        case State::Identity:return L"引擎路径或会话不匹配 · 请选择三语通 1.0.0";
+        case State::Identity:return L"引擎路径或会话不匹配 · 请选择三语通 1.1.0";
         case State::Mode:return L"连接模式不兼容 · F8 重试";
         case State::Write:return L"请求未发送 · F8 重试";
         default:return L"连接失败 · F8 重试";
@@ -29,7 +29,7 @@ struct Channel {
     bool start(const wstring& packet){
         close();code=0;DWORD session=0;
         if(!ProcessIdToSessionId(GetCurrentProcessId(),&session))return fail(State::Identity,GetLastError());
-        const wstring name=L"\\\\.\\pipe\\SanyuTip.100."+std::to_wstring(session);
+        const wstring name=L"\\\\.\\pipe\\SanyuTip.110."+std::to_wstring(session);
         h=CreateFileW(name.c_str(),GENERIC_READ|GENERIC_WRITE,0,nullptr,OPEN_EXISTING,SECURITY_SQOS_PRESENT|SECURITY_IDENTIFICATION,nullptr);
         if(!active()){
             auto e=GetLastError();return fail(e==ERROR_ACCESS_DENIED?State::Access:e==ERROR_FILE_NOT_FOUND?State::Offline:
@@ -132,7 +132,7 @@ struct Panel {
             text(zh[i],px(44),y,w-edge,y+row,font,selected?accent:ink,selected);
             y+=row;
         }
-        if(zh.empty()){text(L"三语通 1.0.0   ·   "+tone,edge,y,w-edge,y+row,14,muted);y+=row;}
+        if(zh.empty()){text(L"三语通 1.1.0   ·   "+tone,edge,y,w-edge,y+row,14,muted);y+=row;}
         text(translated.empty()?notice:translated,edge,y+px(3),w-edge,h-px(27),translated.empty()?14:font+1,translated.empty()?muted:accent,!translated.empty(),!translated.empty());
         text(wstring(L"F6 换语言  ·  ")+tone+(kind.empty()?L"":L"  ·  "+kind),edge,h-px(28),w/2-px(16),h-px(4),12,muted);
         const wchar_t* help=editable()?(many?L"← → 改字   - / = 翻页   1–9 选   空格确认":L"← → 改字    数字选词    空格上屏"):(many?L"- / = 翻页    1–9 选词    空格上屏":L"数字选词    空格上屏    Esc 取消");

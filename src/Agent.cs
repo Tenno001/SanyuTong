@@ -11,7 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Windows.Threading;
 using Forms=System.Windows.Forms;
-[assembly:System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]
 [assembly:System.Reflection.AssemblyTitle("三语通 · 拼音转韩语、日语、英语")]
 [assembly:System.Reflection.AssemblyDescription("本机离线 · 韩日英输入与翻译")]
 namespace Sanyu {
@@ -117,6 +117,18 @@ internal sealed class Agent {
     }
     void Show(){win.Show();if(win.WindowState==WindowState.Minimized)win.WindowState=WindowState.Normal;win.Activate();input.Focus();}
     void Copy(){if(!copy.IsEnabled)return;try{Clipboard.SetText(output.Text);Signal("已复制译文，可粘贴到其他应用。 ");}catch{output.Focus();output.SelectAll();Signal("剪贴板忙，请按 Ctrl + C 复制。");}}
+    void AddLogonItem(Forms.ContextMenuStrip menu){
+        var start=new Forms.ToolStripMenuItem("登录 Windows 时自动启动");
+        menu.Opening+=(sender,args)=>{
+            try{start.Checked=Logon.Enabled();start.Enabled=true;}
+            catch{start.Checked=false;start.Enabled=false;}
+        };
+        start.Click+=(sender,args)=>{
+            try{Logon.Set(!start.Checked);start.Checked=Logon.Enabled();}
+            catch(Exception e){MessageBox.Show("自启动设置未更改。\n"+e.Message,"三语通");}
+        };
+        menu.Items.Add(start);
+    }
     void Init(){
         using(var stream=typeof(Agent).Assembly.GetManifestResourceStream("Preferences.xaml"))win=(Window)XamlReader.Load(stream);
         using(var icon=System.Drawing.Icon.ExtractAssociatedIcon(typeof(Agent).Assembly.Location))win.Icon=System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(icon.Handle,Int32Rect.Empty,BitmapSizeOptions.FromEmptyOptions());
@@ -130,8 +142,8 @@ internal sealed class Agent {
         Btn("Cycle").Click+=(a,b)=>{Cycle();input.Focus();};broker.Changed=ExternalChange;
         DisplayMode();
         L("HelpText").Text="在第一行用全拼输入，例如 nimingtianyoukongma。可用空格分音，也可直接粘贴中文。按数字选候选，或在「中文确认」中改字。\n自动翻译后按 Ctrl + Enter 复制，Esc 清空。按 F6 依次切换韩语、日语、英语。每种语言单独记住语气，切换不清空原句。";
-        L("TipHelp").Text=(installed?"保持托盘引擎运行，":"如需直接在其他应用输入，请先运行配套的系统输入法安装包，再")+"按 Win + 空格选择「三语通 1.0.0」。\n小写全拼输入；数字选词，- / = 翻页，← / → 逐字改选。确认译文后按空格上屏。Esc 取消，回车保留拼音，候选显示时按 F6 换语言，Ctrl + ; 切换中文与译文，F8 重试。\n请勿在密码、验证码等敏感输入框使用。";
-        if(installed){L("Foot").Text="系统输入法   /   1.0   ·   关闭后在托盘运行";Btn("Config").Content="候选窗设置与帮助";Get<StackPanel>("TipOptions").Visibility=Visibility.Visible;Get<ComboBox>("Theme").ItemsSource=Options.Themes;Get<ComboBox>("Theme").SelectedItem=opt.Theme;Get<Slider>("Size").Value=opt.Font;Btn("Dismiss").Content="保存并返回";}
+        L("TipHelp").Text=(installed?"保持托盘引擎运行，":"如需直接在其他应用输入，请先运行配套的系统输入法安装包，再")+"按 Win + 空格选择「三语通 1.1.0」。\n小写全拼输入；数字选词，- / = 翻页，← / → 逐字改选。确认译文后按空格上屏。Esc 取消，回车保留拼音，候选显示时按 F6 换语言，Ctrl + ; 切换中文与译文，F8 重试。\n请勿在密码、验证码等敏感输入框使用。";
+        if(installed){L("Foot").Text="系统输入法   /   1.1   ·   关闭后在托盘运行";Btn("Config").Content="候选窗设置与帮助";Get<StackPanel>("TipOptions").Visibility=Visibility.Visible;Get<ComboBox>("Theme").ItemsSource=Options.Themes;Get<ComboBox>("Theme").SelectedItem=opt.Theme;Get<Slider>("Size").Value=opt.Font;Btn("Dismiss").Content="保存并返回";}
         Btn("Config").Click+=(a,b)=>Help(true);Btn("Dismiss").Click+=(a,b)=>Help(false);
         input.TextChanged+=(a,b)=>FromPinyin();zh.TextChanged+=(a,b)=>{if(!changing){L("ZhHint").Visibility=V(zh.Text.Length==0);Draw();Refresh(false,false);}};
         Btn("Clear").Click+=(a,b)=>SetInput("");Btn("Translate").Click+=(a,b)=>Refresh(zh.Text.Trim().Length==0,true);
@@ -185,17 +197,17 @@ internal sealed class Agent {
         bool test=args.Length==2&&args[0]=="--selftest",preview=args.Length==2&&args[0]=="--preview";quiet=args.Length==1&&args[0]=="--quiet";
         installed=test||(!preview&&String.Equals(AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'),Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"SanyuTong"),StringComparison.OrdinalIgnoreCase));
         var path=(test||preview)?Path.GetFullPath(args[1]):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),installed?"SanyuTong":"SanyuTongPortable");
-        bool fresh;var id="Local\\SanyuTIP.100."+(installed?"Agent":preview?"Preview":"Portable");
+        bool fresh;var id="Local\\SanyuTIP.110."+(installed?"Agent":preview?"Preview":"Portable");
         using(var m=new Mutex(true,id,out fresh))using(var open=new EventWaitHandle(false,EventResetMode.AutoReset,id+".Show")){
-            if(!fresh){if(test||preview)return 2;open.Set();return 0;}
+            if(!fresh){if(test||preview)return 2;if(!quiet)open.Set();return 0;}
             app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
-            using(broker=new Broker(path))using(var ready=new EventWaitHandle(false,EventResetMode.ManualReset,installed?"Local\\SanyuTIP.100.Ready":null))using(tray=new Forms.NotifyIcon()){
+            using(broker=new Broker(path))using(var ready=new EventWaitHandle(false,EventResetMode.ManualReset,installed?"Local\\SanyuTIP.110.Ready":null))using(tray=new Forms.NotifyIcon()){
                 Init();if(installed){broker.Start();ready.Set();}
                 var tick=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(300)};
                 tick.Tick+=(a,b)=>{if(test&&File.Exists(Path.Combine(path,"stop"))){quitting=true;tick.Stop();app.Shutdown();}else if(open.WaitOne(0))Show();};tick.Start();
                 if(preview)app.Startup+=(a,b)=>Preview(path);
                 else if(!test){
-                    if(installed){tray.Icon=System.Drawing.Icon.ExtractAssociatedIcon(typeof(Agent).Assembly.Location);tray.DoubleClick+=(a,b)=>Show();var menu=new Forms.ContextMenuStrip();menu.Items.Add("打开三语通",null,(a,b)=>Show());menu.Items.Add(new Forms.ToolStripSeparator());for(int i=0;i<3;i++){int lang=i;var item=new Forms.ToolStripMenuItem(Translator.Languages[i]+"   "+Translator.Native[i]);item.Click+=(a,b)=>Language(lang);trayLanguages[i]=item;menu.Items.Add(item);}DisplayMode();menu.Items.Add(new Forms.ToolStripSeparator());menu.Items.Add("退出引擎",null,(a,b)=>{quitting=true;app.Shutdown();});tray.ContextMenuStrip=menu;tray.Visible=true;}
+                    if(installed){tray.Icon=System.Drawing.Icon.ExtractAssociatedIcon(typeof(Agent).Assembly.Location);tray.DoubleClick+=(a,b)=>Show();var menu=new Forms.ContextMenuStrip();menu.Items.Add("打开三语通",null,(a,b)=>Show());menu.Items.Add(new Forms.ToolStripSeparator());for(int i=0;i<3;i++){int lang=i;var item=new Forms.ToolStripMenuItem(Translator.Languages[i]+"   "+Translator.Native[i]);item.Click+=(a,b)=>Language(lang);trayLanguages[i]=item;menu.Items.Add(item);}DisplayMode();menu.Items.Add(new Forms.ToolStripSeparator());AddLogonItem(menu);menu.Items.Add("退出引擎",null,(a,b)=>{quitting=true;app.Shutdown();});tray.ContextMenuStrip=menu;tray.Visible=true;}
                     if(!quiet||!installed)Show();
                 }
                 int value=app.Run();tick.Stop();rev.Reset();tray.Visible=false;ready.Reset();return value;

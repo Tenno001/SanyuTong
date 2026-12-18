@@ -1,4 +1,4 @@
-#include "Shared.h"
+#include "HostUI.h"
 #include <cstdio>
 #include <cstdlib>
 // Minimal, in-memory ITextStoreACP. Only msctf.dll talks to this store; no injected input.
@@ -85,6 +85,32 @@ struct Harness final:ITfThreadMgr,ITfKeystrokeMgr {
     HRESULT STDMETHODCALLTYPE GetPreservedKeyDescription(REFGUID rguid, BSTR *pbstrDesc) override{return E_NOTIMPL;}
     HRESULT STDMETHODCALLTYPE SimulatePreservedKey(ITfContext *pic, REFGUID rguid, WINBOOL *pfEaten) override{return E_NOTIMPL;}
 };
+// Application-side TSF sink: suppress the TIP's window and read its candidate strings.
+struct ChatSink final:ITfUIElementSink {
+    LIFETIME()
+    ITfUIElementMgr* manager=nullptr;
+    int begins=0,ends=0;
+    bool hidden=true;
+    wstring selected;
+    static constexpr GUID sinkId={0xea1ea136,0x19df,0x11d7,{0xa6,0xd2,0,6,0x5b,0x84,0x43,0x5c}};
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID id,void** out) override {
+        if(!out)return E_POINTER;*out=nullptr;if(id!=IID_IUnknown&&id!=sinkId)return E_NOINTERFACE;
+        *out=static_cast<ITfUIElementSink*>(this);AddRef();return S_OK;
+    }
+    HRESULT STDMETHODCALLTYPE BeginUIElement(DWORD,BOOL* show) override {
+        if(!show)return E_POINTER;*show=FALSE;++begins;selected.clear();return S_OK;
+    }
+    HRESULT STDMETHODCALLTYPE UpdateUIElement(DWORD id) override {
+        Ref<ITfUIElement> base;Ref<HostList> list;
+        if(FAILED(manager->GetUIElement(id,&base.p))||!list.from(base.p,ListId))return E_FAIL;
+        BSTR s=nullptr;UINT index=0,count=0;BOOL visible=TRUE;
+        if(FAILED(list->GetCount(&count))||FAILED(list->GetSelection(&index))||index>=count||FAILED(list->GetString(index,&s)))return E_FAIL;
+        selected.assign(s,SysStringLen(s));SysFreeString(s);
+        if(FAILED(list->IsShown(&visible))||visible)hidden=false;
+        return S_OK;
+    }
+    HRESULT STDMETHODCALLTYPE EndUIElement(DWORD) override {++ends;return S_OK;}
+};
 int main(){
     SetConsoleOutputCP(CP_UTF8);setvbuf(stdout,nullptr,_IONBF,0);
     hr(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED),"STA");
@@ -153,7 +179,33 @@ int main(){
     input("WOAINI");pump(300);auto before=store->value;store->reject=true;key(VK_SPACE);store->reject=false;
     check(store->value==before,"refused insertion");key(VK_ESCAPE);
     input("XIEXIE");key(VK_RETURN);check(store->value.substr(before.size())==L"xiexie","return preserves spelling");
-    hr(tip->Deactivate(),"deactivate");mgr->SetFocus(nullptr);doc->Pop(TF_POPF_ALL);mgr->Deactivate();
+    hr(tip->Deactivate(),"deactivate");
+    Ref<ProcessorEx> extended;check(extended.from(tip.p,TipExId),"extended IME interface");
+    check(extended->ActivateEx(harness.p,client,TF_TMF_SECUREMODE)==E_ACCESSDENIED,"secure inputs excluded");
+    Ref<ITfSource> events;Ref<ITfUIElementMgr> ui;Ref<ChatSink> chat;chat.p=new ChatSink();
+    check(events.from(mgr.p,IID_ITfSource)&&ui.from(mgr.p,ElementMgrId),"Windows TSF UI manager");
+    chat->manager=ui.p;DWORD subscription=TF_INVALID_COOKIE;
+    hr(events->AdviseSink(ChatSink::sinkId,chat.p,&subscription),"app takes ownership of candidates");
+    hr(extended->ActivateEx(harness.p,client,TF_TMF_UIELEMENTENABLEDONLY),"activate UI-less mode");
+    auto original=store->value;
+    input("NIHAO");
+    for(int i=0;i<100&&chat->selected.find(L"Hello!")==wstring::npos;++i)pump(35);
+    check(chat->hidden&&chat->selected.find(L"Hello!")!=wstring::npos&&chat->selected.find(L"你好")!=wstring::npos,"chat host sees translation and candidates without popup");
+    check(store->value==original&&key(VK_SPACE)&&store->value==original+L"Hello!","space commits only translation once");
+    input("NIHAO");key(VK_ESCAPE);pump(160);
+    check(store->value==original+L"Hello!"&&chat->begins==2&&chat->ends==2,"escape ends candidate session without text");
+    hr(tip->Deactivate(),"deactivate UI-less mode");
+    hr(tip->Activate(harness.p,client),"activate ordinary host with candidate sink");
+    input("NIHAO");
+    for(int i=0;i<100&&chat->selected.find(L"Hello!")==wstring::npos;++i)pump(35);
+    check(chat->begins==3&&chat->hidden&&chat->selected.find(L"Hello!")!=wstring::npos,"ordinary host can also own candidates");
+    keys->OnSetFocus(FALSE);keys->OnSetFocus(TRUE);pump(120);
+    check(chat->ends==3&&!key(VK_SPACE)&&store->value==original+L"Hello!","switching windows cancels without inserting");
+    input("XIEXIE");
+    for(int i=0;i<100&&chat->selected.find(L"Thank you.")==wstring::npos;++i)pump(35);
+    check(chat->begins==4&&key(VK_SPACE)&&store->value==original+L"Hello!Thank you."&&chat->ends==4,"new composition after focus return commits once");
+    hr(tip->Deactivate(),"deactivate ordinary chat host");hr(events->UnadviseSink(subscription),"unsubscribe chat host");
+    mgr->SetFocus(nullptr);doc->Pop(TF_POPF_ALL);mgr->Deactivate();
     }
     check(unload()==S_OK,"COM server can unload");FreeLibrary(dll);CoUninitialize();return 0;
 }

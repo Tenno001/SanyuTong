@@ -70,7 +70,7 @@
     <Button Grid.Row="2" Name="Copy" Background="#354F86" BorderBrush="#354F86" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Right" Content="复制译文    Ctrl + Enter" Padding="17,8" IsEnabled="False"/>
    </Grid>
   </Border>
-  <Grid Grid.Row="4" Margin="1,6,0,0"><TextBlock Name="Foot" Style="{StaticResource Label}" FontSize="12" Text="免安装版   /   1.0   ·   关闭窗口即退出"/><Button Name="Config" HorizontalAlignment="Right" Content="使用帮助" Style="{StaticResource Small}" Background="Transparent" BorderThickness="0"/></Grid>
+  <Grid Grid.Row="4" Margin="1,6,0,0"><TextBlock Name="Foot" Style="{StaticResource Label}" FontSize="12" Text="免安装版   /   1.1   ·   关闭窗口即退出"/><Button Name="Config" HorizontalAlignment="Right" Content="使用帮助" Style="{StaticResource Small}" Background="Transparent" BorderThickness="0"/></Grid>
   <Border Name="Help" Grid.RowSpan="5" Background="#F4F6FA" Visibility="Collapsed">
    <Grid><Grid.RowDefinitions><RowDefinition Height="65"/><RowDefinition Height="*"/><RowDefinition Height="48"/></Grid.RowDefinitions>
     <TextBlock Text="使用帮助" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>

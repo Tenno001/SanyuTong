@@ -1,4 +1,4 @@
-#include "Shared.h"
+#include "HostUI.h"
 HRESULT NewTip(REFIID,void**);
 struct Factory final:IClassFactory,Counted {
     LIFETIME()
@@ -31,12 +31,14 @@ static HRESULT profiles(bool install,const wstring& path){
     hr=CoCreateInstance(CLSID_TF_CategoryMgr,nullptr,CLSCTX_INPROC_SERVER,IID_ITfCategoryMgr,(void**)&cat.p);
     if(FAILED(hr))return hr;
     if(!install){
+        cat->UnregisterCategory(TipClass,UiCapability,TipClass);
         cat->UnregisterCategory(TipClass,GUID_TFCAT_TIP_KEYBOARD,TipClass);
         p->RemoveLanguageProfile(TipClass,Language,TipProfile);return p->Unregister(TipClass);
     }
     if(FAILED(hr=p->Register(TipClass)))return hr;
     if(FAILED(hr=p->AddLanguageProfile(TipClass,Language,TipProfile,TipName,ULONG(std::size(TipName)-1),path.c_str(),ULONG(path.size()),0)))return hr;
     if(FAILED(hr=cat->RegisterCategory(TipClass,GUID_TFCAT_TIP_KEYBOARD,TipClass)))return hr;
+    if(FAILED(hr=cat->RegisterCategory(TipClass,UiCapability,TipClass)))return hr;
     return p->EnableLanguageProfileByDefault(TipClass,Language,TipProfile,TRUE);
 }
 API DllRegisterServer(){

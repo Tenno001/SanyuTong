@@ -66,9 +66,34 @@ def pack(stage, stub, output):
     print('Embedded payload:', len(FILES), 'files')
 
 
+def portable(stage, output):
+    """Create a standalone translation window, without TIPs or test programs."""
+    require(not output.exists(), 'Refusing to overwrite an existing archive')
+    files = sorted([*RUNTIME, *DATA, 'Sanyu.exe'])
+    suffix = '-portable-win-x64.zip'
+    require(output.name.endswith(suffix), 'Unexpected archive name')
+    prefix = output.name.removesuffix(suffix) + '/'
+    tmp = output.with_suffix('.partial')
+    with zipfile.ZipFile(tmp, 'x', zipfile.ZIP_DEFLATED, compresslevel=2) as archive:
+        for name in files:
+            method = zipfile.ZIP_STORED if name.endswith('.gguf') else zipfile.ZIP_DEFLATED
+            archive.write(stage / name, prefix + name, compress_type=method)
+    with zipfile.ZipFile(tmp) as archive:
+        require(archive.namelist() == [prefix + name for name in files], 'Unexpected portable files')
+        for name in files:
+            h = sha256()
+            with archive.open(prefix + name) as reader:
+                for chunk in iter(lambda: reader.read(1024 * 1024), b''):
+                    h.update(chunk)
+            expected = RUNTIME[name] if name in RUNTIME else digest(stage / name)
+            require(h.hexdigest().upper() == expected, 'Portable file mismatch: ' + name)
+    tmp.rename(output)
+    print('Verified portable archive:', len(files), 'files')
+
+
 if __name__ == '__main__':
     require(len({name.lower() for name in FILES}) == len(FILES), 'Duplicate paths')
     for name in FILES:
         require(name and not PurePosixPath(name).is_absolute() and '..' not in PurePosixPath(name).parts
                 and ':' not in name and '\\' not in name, 'Invalid path: ' + name)
-    {'prepare': prepare, 'manifest': manifest, 'pack': pack}[sys.argv[1]](*map(Path, sys.argv[2:]))
+    {'prepare': prepare, 'manifest': manifest, 'pack': pack, 'portable': portable}[sys.argv[1]](*map(Path, sys.argv[2:]))

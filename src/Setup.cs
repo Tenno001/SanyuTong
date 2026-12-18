@@ -10,14 +10,14 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
 [assembly:System.Reflection.AssemblyTitle("三语通 · 离线一体安装程序")]
-[assembly:System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("1.1.0")]
 
 internal static class Setup {
-    const string Name="三语通 1.0.0 · 离线输入法";
+    const string Name="三语通 1.1.0 · 离线输入法";
     const string Tip="{0240D340-767E-4ED2-8765-9455487EBF9F}";
     const string Profile="0x0804:"+Tip+"{A2DD795F-55EC-41CA-B09A-2DC93FD8AE3B}";
-    const string LegacyHelp="三语通安装目录或注册信息与本版本不符。未覆盖已有文件，请先用对应版本的安装程序卸载。";
+    const string LegacyHelp="检测到其他版本或残留文件。请先用旧版安装包卸载；若提示重启，请重启后再安装 1.1.0。个人偏好将保留。";
     static readonly string Root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"SanyuTong");
     static readonly string Run=Path.Combine(Root,"Sanyu.exe");
     static readonly Dictionary<string,string> hashes=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
@@ -155,15 +155,18 @@ internal static class Setup {
             if(mode!="")return 2;
             Application.EnableVisualStyles();
             var state=Status();Require(state!=20,LegacyHelp);bool remove=state==10;
-            string prompt=remove?"卸载三语通 1.0.0 输入法？\n\n请先切换到其他输入法，退出托盘引擎并关闭使用输入法的应用。保留个人语气偏好。":"安装三语通 1.0.0 输入法？\n\n请先添加简体中文语言。将离线模型、拼音词库与 32 / 64 位输入组件安装到：\n"+Root+"\n\n需要约 1.2 GB 和管理员确认。不会修改默认输入法或设置开机自启。安装和校验可能需要一点时间，请勿重复打开。";
+            string prompt=remove?"卸载三语通 1.1.0 输入法？\n\n请先切换到其他输入法，退出托盘引擎并关闭使用输入法的应用。保留个人语气偏好。":"安装三语通 1.1.0 输入法？\n\n请先添加简体中文语言。将离线模型、拼音词库与 32 / 64 位输入组件安装到：\n"+Root+"\n\n需要约 1.2 GB 和管理员确认。默认在当前用户登录 Windows 后自动启动托盘引擎，可右键托盘图标关闭。不会修改默认输入法。安装和校验可能需要一点时间，请勿重复打开。";
             if(MessageBox.Show(prompt,Name,MessageBoxButtons.OKCancel,MessageBoxIcon.Information)!=DialogResult.OK)return 0;
             int code=Elevate(remove);if(code!=0&&code!=3)return code;
             bool enabled=InstallLayoutOrTip(Profile,remove?1u:0u);
             try{StartMenu(remove);}catch{if(!remove)MessageBox.Show("创建快捷方式失败，可手动启动："+Run,Name);}
-            if(remove){MessageBox.Show(code==3?"注册已移除，部分文件被占用，请重启完成清理。":"卸载完成。若列表未刷新，请重新登录 Windows。",Name);return 0;}
+            string startup="";
+            try{Sanyu.Logon.Set(!remove);}
+            catch(Exception e){startup="\n"+(remove?"请检查启动文件夹中的三语通快捷方式。":"未能开启自启动。可从开始菜单打开「三语通引擎」。")+"\n"+e.Message;}
+            if(remove){MessageBox.Show((code==3?"注册已移除，部分文件被占用，请重启完成清理。":"卸载完成。若列表未刷新，请重新登录 Windows。")+startup,Name);return 0;}
             bool started=false;
             if(!Admin())try{Process.Start(new ProcessStartInfo(Run,"--quiet"){UseShellExecute=false,WorkingDirectory=Root});started=true;}catch{}
-            MessageBox.Show((enabled?"已安装。":"已安装。请在简体中文键盘选项中添加三语通 1.0.0。")+(started?"":"\n请以普通用户身份从开始菜单打开「三语通引擎」。")+"\n在记事本按 Win + 空格选择三语通 1.0.0，输入 nihao，核对候选后按空格。\n\n可双击托盘图标切换韩语、日语、英语和语气。再次打开同一个安装程序可卸载。",Name);
+            MessageBox.Show((enabled?"已安装。":"已安装。请在简体中文键盘选项中添加三语通 1.1.0。")+(started?"":"\n请以普通用户身份从开始菜单打开「三语通引擎」。")+"\n在记事本按 Win + 空格选择三语通 1.1.0，输入 nihao，核对候选后按空格。\n\n可双击托盘图标切换韩语、日语、英语和语气。右键托盘图标可设置登录自启动。再次打开同一个安装程序可卸载。"+startup,Name);
             return 0;
         }catch(Exception e){if(mode!="--verify"&&mode!="--status")MessageBox.Show(e.Message,Name,MessageBoxButtons.OK,MessageBoxIcon.Warning);return 1;}
     }
